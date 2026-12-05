@@ -1,6 +1,14 @@
 Changelog
 =========
 
+
+
+Version 0.3.1
+----------
+
+- Numpy 2.x compatibility [`#181 <https://github.com/scikit-learn-contrib/scikit-learn-extra/pull/181>`_].
+
+
 Version 0.3.0
 ----------
 
