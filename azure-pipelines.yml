@@ -7,19 +7,18 @@ jobs:
     matrix:
       Python310:
         python.version: '3.10'
-        NUMPY_VERSION: "2.0.2"
-        SCIPY_VERSION: "1.13.1"
-        SKLEARN_VERSION: "1.4.2"
+        NUMPY_SPEC: "numpy==2.0.2"
+        SCIPY_SPEC: "scipy==1.13.1"
+        SKLEARN_SPEC: "scikit-learn==1.4.2"
       Python311:
         python.version: '3.11'
-        NUMPY_VERSION: "*"
-        SCIPY_VERSION: "*"
-        SKLEARN_VERSION: "*"
+        NUMPY_SPEC: "numpy"
+        SCIPY_SPEC: "scipy"
+        SKLEARN_SPEC: "scikit-learn"
       Python312:
         python.version: '3.12'
-        NUMPY_VERSION: "*"
-        SCIPY_VERSION: "*"
-        SKLEARN_VERSION: "*"
+        NUMPY_SPEC: "numpy"
+        SCIPY_SPEC: "scipy"
 
   variables:
     OMP_NUM_THREADS: '2'
@@ -34,11 +33,12 @@ jobs:
       set -xe
       python --version
       python -m pip install --upgrade pip
-      if [[ "$SKLEARN_VERSION" == "*" ]]; then
+      if [[ "$SKLEARN_SPEC" == "scikit-learn" ]]; then
           # Install latest versions of dependencies.
           python -m pip install scikit-learn
       else
-          python -m pip install numpy==$NUMPY_VERSION scipy==$SCIPY_VERSION scikit-learn==$SKLEARN_VERSION
+          python -m pip install $NUMPY_SPEC $SCIPY_SPEC $SKLEARN_SPEC
+      fi
       fi
     displayName: 'Install dependencies'
 
@@ -68,18 +68,18 @@ jobs:
     matrix:
       Python310:
         python.version: '3.10'
-        NUMPY_VERSION: "2.0.2"
-        SCIPY_VERSION: "1.13.1"
-        SKLEARN_VERSION: "1.4.2"
+        NUMPY_SPEC: "numpy==2.0.2"
+        SCIPY_SPEC: "scipy==1.13.1"
+        SKLEARN_SPEC: "scikit-learn==1.4.2"
       Python311:
         python.version: '3.11'
-        NUMPY_VERSION: "*"
-        SCIPY_VERSION: "*"
-        SKLEARN_VERSION: "*"
+        NUMPY_SPEC: "numpy"
+        SCIPY_SPEC: "scipy"
+        SKLEARN_SPEC: "scikit-learn"
       Python312:
         python.version: '3.12'
-        NUMPY_VERSION: "*"
-        SCIPY_VERSION: "*"
+        NUMPY_SPEC: "numpy"
+        SCIPY_SPEC: "scipy"
 
   variables:
     OMP_NUM_THREADS: '2'
@@ -94,11 +94,11 @@ jobs:
       set -xe
       python --version
       python -m pip install --upgrade pip
-      if [[ "$SKLEARN_VERSION" == "*" ]]; then
+      if [[ "$SKLEARN_SPEC" == "scikit-learn" ]]; then
           # Install latest versions of dependencies.
           python -m pip install scikit-learn
       else
-          python -m pip install numpy==$NUMPY_VERSION scipy==$SCIPY_VERSION scikit-learn==$SKLEARN_VERSION
+          python -m pip install $NUMPY_SPEC $SCIPY_SPEC $SKLEARN_SPEC
       fi
     displayName: 'Install dependencies'
 
