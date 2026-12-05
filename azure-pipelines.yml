@@ -39,7 +39,6 @@ jobs:
       else
           python -m pip install $NUMPY_SPEC $SCIPY_SPEC $SKLEARN_SPEC
       fi
-      fi
     displayName: 'Install dependencies'
 
   - script: |
