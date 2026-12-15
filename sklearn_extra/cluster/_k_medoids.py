@@ -16,7 +16,6 @@ from sklearn.metrics.pairwise import (
     pairwise_distances_argmin,
 )
 from sklearn.utils import check_random_state
-from sklearn.utils.extmath import stable_cumsum
 from sklearn.utils.validation import check_is_fitted
 from sklearn.exceptions import ConvergenceWarning
 
@@ -527,7 +526,7 @@ class KMedoids(ClusterMixin, TransformerMixin, BaseEstimator):
                 random_state_.random_sample(n_local_trials) * current_pot
             )
             candidate_ids = np.searchsorted(
-                stable_cumsum(closest_dist_sq), rand_vals
+                np.cumsum(closest_dist_sq, dtype=np.float64), rand_vals
             )
 
             # Compute distances to center candidates
