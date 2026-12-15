@@ -212,6 +212,19 @@ def test_kmedoids_pp():
     assert np.all((inter_medoid_distances > 5) | (inter_medoid_distances == 0))
 
 
+def test_kmedoids_pp_accumulates_float32_distances_in_float64():
+    X = np.array([[0], [4096], [1], [-4096]], dtype=np.float32)
+    D = euclidean_distances(X)
+    rng = mock.Mock()
+    rng.randint.return_value = 0
+    # Draw just above 2**24. A float32 cumulative sum loses the next
+    # squared distance of 1 and would select index 3 instead of 2.
+    rng.random_sample.return_value = np.array([0.50000001])
+    centers = KMedoids()._kpp_init(D, 2, rng, n_local_trials=1)
+
+    assert_array_equal(centers, [0, 2])
+
+
 def test_precomputed():
     """Test the 'precomputed' distance metric."""
     rng = np.random.RandomState(seed)
